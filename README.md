@@ -12,6 +12,8 @@ Source availability is not proof of installation or runtime adoption.
 The optional local-delegate package adds an explicitly configured endpoint and
 routing library; local-inference-kaizen covers requested quality investigations.
 No live registry, credentials, background service or model is bundled. Python
-3.11+ is required for executable helpers. Legacy CLI and agent execution remain
-outside this first runtime extraction; see the local-delegate reference.
+3.11+ is required for executable helpers. The public explicit-config CLI,
+comparison/reporting helpers and injectable agent loop are documented in
+skills/local-delegate/runtime.md; the private host adapter boundary is explicit
+in that skill's migration-boundary.md. No installed caller switch is implied.
 Assisted-by: Briar.
