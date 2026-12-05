@@ -39,8 +39,9 @@ pass an approved `log_path` explicitly, and do not call it with sensitive task
 content without coverage. A write without an explicit path fails; no hidden
 user-home discovery or logging occurs.
 
-No CLI installer, wake-host operation, model unloading, agent tool executor,
-usage import, paid provider fallback or recurring comparison is included in this
-first executable extraction. Those legacy components remain private and unchanged
-pending their separate source review. Offline mock tests establish library
-behaviour, not live server compatibility or installed-harness adoption.
+The [CLI and runtime](runtime.md) build on these explicit interfaces. No CLI
+installer, wake-host operation, model unloading, agent tool executor, usage
+import, paid provider fallback or recurring comparison is bundled. Their host
+disposition is recorded in [the migration boundary](migration-boundary.md).
+Offline mock tests establish behaviour, not live server compatibility or
+installed-harness adoption.

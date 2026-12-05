@@ -2,7 +2,11 @@
   "schema_version": 1,
   "features": [
     "guidance",
-    "endpoint-library"
+    "endpoint-library",
+    "delegation-cli",
+    "comparison",
+    "reporting",
+    "agent-loop"
   ],
   "platforms": [
     {
@@ -36,7 +40,11 @@
         "any"
       ],
       "applies_to": [
-        "endpoint-library"
+        "endpoint-library",
+        "delegation-cli",
+        "comparison",
+        "reporting",
+        "agent-loop"
       ],
       "support": {
         "status": "declared",
@@ -49,15 +57,26 @@
     {
       "id": "python",
       "kind": "runtime",
-      "version": {"scheme": "pep440", "constraint": ">=3.11"},
+      "version": {
+        "scheme": "pep440",
+        "constraint": ">=3.11"
+      },
       "required": true,
-      "applies_to": ["endpoint-library"],
-      "platforms": ["python-runtime"],
+      "applies_to": [
+        "endpoint-library",
+        "delegation-cli",
+        "comparison",
+        "reporting",
+        "agent-loop"
+      ],
+      "platforms": [
+        "python-runtime"
+      ],
       "installation": {
         "method": "preinstalled",
         "package": "Python 3.11 or later; standard library only",
         "source": "https://www.python.org/downloads/",
-        "instructions": "reference.md"
+        "instructions": "runtime.md"
       }
     }
   ],

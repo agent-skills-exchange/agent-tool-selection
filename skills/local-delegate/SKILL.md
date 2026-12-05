@@ -28,11 +28,13 @@ the host's authorised reviewer and quality requirements. Autocomplete or embeddi
 models are not agent/chat models without specific capability evidence. Routing
 heuristics and output confidence are not measured quality or authority proof.
 
-The included [endpoint and routing library](reference.md) supports explicit
-registry selection, chat requests, model listing and route recommendations. It
-does not execute model-produced shell/file operations, enforce a sandbox, perform
-approval verification or supply production configuration. The broader legacy
-CLI/agent migration remains incomplete; do not claim drop-in CLI compatibility.
+The included [runtime and CLI](runtime.md) support explicit registry selection,
+chat/file requests, new-file drafts, exploratory diff review, model listing,
+route recommendations, requested comparisons/reporting and an injectable agent
+loop. [Endpoint details](reference.md) describe the network boundary. No bundled
+tool executor, sandbox, authority verifier or production configuration is supplied.
+The public API is deliberately not a drop-in replacement for the private CLI.
+The [source disposition](migration-boundary.md) records each retained adapter.
 
 Use health observations only for the actual request or a concrete failure. Do
 not poll, silently fail over, substitute a cloud provider or weaken a gate.
