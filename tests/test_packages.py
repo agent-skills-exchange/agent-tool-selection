@@ -5,7 +5,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = ["preferred-tools"]
+EXPECTED = ["preferred-tools", "local-delegate", "local-inference-kaizen"]
 LINK = re.compile(r"\[[^\]]*\]\(([^\s)]+)\)")
 
 
@@ -37,7 +37,10 @@ class PackageTests(unittest.TestCase):
     def test_no_private_host_paths(self):
         forbidden = re.compile(r"/(?:home|Users)/[^/\s]+/|/data_drive/|BWS_ACCESS_TOKEN|TELEGRAM_BOT_TOKEN")
         for path in ROOT.rglob("*"):
-            if path.is_file() and path.suffix in {".md", ".json", ".yml"}:
+            # Test fixtures/rules can themselves name forbidden patterns; inspect
+            # all distributable executable code as well as documentation/config.
+            code = path.is_relative_to(ROOT / "skills") and path.suffix in {".py", ".sh"}
+            if path.is_file() and (path.suffix in {".md", ".json", ".yml"} or code):
                 self.assertIsNone(forbidden.search(path.read_text()), str(path.relative_to(ROOT)))
 
     def test_source_has_no_discovery_aliases(self):

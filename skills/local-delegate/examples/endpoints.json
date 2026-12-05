@@ -1,0 +1,11 @@
+{
+  "default": "example",
+  "endpoints": {
+    "example": {
+      "id": "example",
+      "url": "https://inference.invalid",
+      "defaults": {"bulk": "qualified-bulk", "judgement": "qualified-general"},
+      "health_paths": ["/v1/models"]
+    }
+  }
+}

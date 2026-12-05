@@ -2,6 +2,12 @@
   "format": "agent-skill-collection-v1",
   "status": "source-index",
   "skills": {
+    "local-delegate": {
+      "manifest": "skills/local-delegate/dependencies.json"
+    },
+    "local-inference-kaizen": {
+      "manifest": "skills/local-inference-kaizen/dependencies.json"
+    },
     "preferred-tools": {
       "manifest": "skills/preferred-tools/dependencies.json"
     }
